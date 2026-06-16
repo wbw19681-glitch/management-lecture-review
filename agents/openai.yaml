@@ -1,0 +1,8 @@
+interface:
+  display_name: "Management Lecture Review"
+  short_description: "Turn lecture objectives into bilingual review tables"
+  brand_color: "#2563EB"
+  default_prompt: "Use $management-lecture-review to process this management lecture into bilingual review answers with English keyword logic chains."
+
+policy:
+  allow_implicit_invocation: true
