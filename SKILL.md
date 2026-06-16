@@ -17,6 +17,7 @@ Default answer format:
 - Right column: complete English keyword logic chain corresponding point-by-point to that paragraph.
 - One table row per paragraph.
 - Use 2-3 paragraphs when natural, but do not force a fixed number.
+- In the left column, put the English answer before the Chinese answer.
 - Chinese must be fully Chinese. Do not mix English terms into the Chinese answer unless the term is an unavoidable course concept; if used, pair it with Chinese explanation.
 - English should use the lecture's wording as much as possible.
 - Do not omit information points merely to shorten the answer.
@@ -32,10 +33,12 @@ Default answer format:
    - Read the lecture's "Learning Objectives", "Learning Outcomes", or equivalent agenda/objective slide.
    - Treat each learning objective as one review question.
    - Preserve the original learning objective wording when forming the question unless the user asks for rewriting.
+   - Automatically generate a Chinese translation of each question title.
 
 3. For each learning objective, extract all relevant lecture content.
    - Search the whole lecture, not only nearby slides.
    - Include definitions, frameworks, categories, conditions, examples, strengths, risks, caveats, implementation points, and analytical principles.
+   - Do not include slide/page numbers in the final answer unless the user explicitly asks for citations.
    - If multiple objectives overlap, keep the objective-specific answer, but avoid pointless repetition inside a single answer.
    - If the user asks to summarize "by knowledge", merge repeated material into knowledge modules instead of question order, while still noting which objectives it supports.
 
@@ -57,6 +60,7 @@ Default answer format:
      - `therefore:` for conclusion
    - Use `← because:`, `↔ while:`, and `therefore:` only when needed to mark cause, contrast, or conclusion.
    - Do not delete information points from the logic chain.
+   - For examples of the expected style, read `references/keyword_logic_chain_examples.md` when needed.
 
 6. Preview before writing unless the user explicitly asks to write directly.
    - Default mode is preview: show one question or one lecture in chat first.
@@ -72,6 +76,7 @@ When writing to a course review document:
 - Preserve existing highlights, table of contents, headings, styles, and previous content.
 - Do not rewrite unrelated sections.
 - Add new content under the relevant lecture heading when it exists; otherwise append to the end with a clear lecture heading.
+- If the target document already contains content for the same lecture, make a backup first and append by default unless the user asks to replace.
 - Use landscape page orientation for these answer tables.
 - Use a two-column table:
   - Left column about 45%.
@@ -82,6 +87,13 @@ When writing to a course review document:
   - Left: `Bilingual Answer by Paragraph`
   - Right: `English Keyword Logic Chain`
 - Each paragraph gets its own row.
+- If creating a document from scratch or adding a new table style, prefer the template in `assets/review_table_template.docx` when available.
+
+## Bundled Helpers
+
+- `scripts/extract_lecture_text.py`: extract clean text from TXT, PDF, DOCX, or PPTX lecture files. By default it does not include page or slide markers.
+- `scripts/find_learning_objectives.py`: locate likely learning objectives/outcomes from extracted lecture text.
+- `scripts/build_review_docx.py`: create or append landscape two-column review tables from structured JSON data.
 
 ## Quality Checks
 
